@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Mrembo | Saluni ya Make Up & Mitindo ya Nguo</title>
+  <meta name="description" content="Maison Mrembo ni saluni ya kisasa ya upambaji, make up na mitindo mbalimbali ya nguo. Karibu upate huduma za kifahari, za kisasa na za kipekee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7efe9;
+      --bg-soft:#fff8f4;
+      --panel:rgba(255,255,255,.58);
+      --text:#231815;
+      --muted:#6d5d58;
+      --line:rgba(35,24,21,.12);
+      --rose:#b76e79;
+      --rose-deep:#8e4d58;
+      --gold:#c89b5d;
+      --cream:#fffdfb;
+      --shadow:0 20px 60px rgba(74, 40, 35, .12);
+      --radius:26px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Manrope", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(200,155,93,.18), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(183,110,121,.16), transparent 25%),
+        linear-gradient(180deg, #fbf3ee 0%, #f8eee8 45%, #f5ebe4 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 78px,
+          rgba(35,24,21,.03) 79px,
+          transparent 80px
+        );
+      mix-blend-mode:soft-light;
+      opacity:.55;
+      z-index:-1;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%}
+    .container{width:min(var(--max), calc(100% - 2rem)); margin-inline:auto}
+
+    .reveal{
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .stagger > *{
+      opacity:0;
+      transform:translateY(18px);
+      animation:fadeUp .8s ease forwards;
+    }
+    .stagger > *:nth-child(1){animation-delay:.08s}
+    .stagger > *:nth-child(2){animation-delay:.18s}
+    .stagger > *:nth-child(3){animation-delay:.28s}
+    .stagger > *:nth-child(4){animation-delay:.38s}
+    .stagger > *:nth-child(5){animation-delay:.48s}
+    .stagger > *:nth-child(6){animation-delay:.58s}
+
+    @keyframes fadeUp{
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(16px);
+      background:rgba(255,248,244,.66);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      min-height:78px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.9rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.86rem;
+    }
+
+    .brand-mark{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 30% 30%, #f7d9de, transparent 35%),
+        linear-gradient(145deg, #c89b5d, #b76e79 65%, #8e4d58);
+      color:white;
+      box-shadow:0 10px 24px rgba(183,110,121,.25);
+      flex-shrink:0;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:1.3rem;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      font-size:.98rem;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0;
+      height:1.5px;
+      background:var(--rose);
+      transition:width .3s ease;
+    }
+
+    .nav-links a:hover::after{width:100%}
+
+    .nav-cta{
+      display:flex;
+      align-items:center;
+      gap:.7rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.65rem;
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      padding:.95rem 1.35rem;
+      font-weight:700;
+      font-family:inherit;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .btn:active{transform:scale(.98)}
+    .btn-primary{
+      background:linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color:#fff;
+      box-shadow:0 12px 30px rgba(183,110,121,.28);
+    }
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 36px rgba(183,110,121,.34);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.45);
+      color:var(--text);
+      border:1px solid rgba(35,24,21,.1);
+      backdrop-filter:blur(8px);
+    }
+    .btn-secondary:hover{
+      background:#fff;
+      transform:translateY(-2px);
+    }
+
+    .menu-btn{
+      display:none;
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.5);
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .hero{
+      padding:clamp(3rem, 7vw, 6rem) 0 2rem;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:2rem;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.65rem;
+      padding:.55rem .9rem;
+      border-radius:999px;
+      border:1px solid rgba(35,24,21,.08);
+      background:rgba(255,255,255,.42);
+      backdrop-filter:blur(10px);
+      color:var(--rose-deep);
+      font-size:.88rem;
+      font-weight:700;
+      letter-spacing:.04em;
+    }
+
+    .eyebrow-dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 0 8px rgba(200,155,93,.12);
+    }
+
+    h1,h2,h3{
+      font-family:"Cormorant Garamond", serif;
+      line-height:.96;
+      margin:0;
+      font-weight:700;
+      letter-spacing:-.02em;
+    }
+
+    h1{
+      font-size:clamp(3.2rem, 8vw, 7rem);
+      margin-top:1rem;
+      max-width:10ch;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:clamp(1rem, 1.6vw, 1.14rem);
+      line-height:1.8;
+      max-width:58ch;
+      margin:1.2rem 0 1.8rem;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.9rem;
+      margin-bottom:1.6rem;
+    }
+
+    .hero-meta{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:1rem;
+      margin-top:1.5rem;
+      max-width:680px;
+    }
+
+    .meta-item{
+      padding:1rem 0;
+      border-top:1px solid var(--line);
+    }
+    .meta-item strong{
+      display:block;
+      font-size:1.4rem;
+      color:var(--rose-deep);
+      margin-bottom:.2rem;
+    }
+    .meta-item span{
+      color:var(--muted);
+      font-size:.94rem;
+    }
+
+    .hero-art{
+      position:relative;
+      min-height:600px;
+      display:grid;
+      place-items:center;
+    }
+
+    .art-frame{
+      width:min(100%, 560px);
+      aspect-ratio:4/5;
+      border-radius:36px;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,.85), transparent 18%),
+        radial-gradient(circle at 70% 15%, rgba(200,155,93,.35), transparent 20%),
+        linear-gradient(160deg, #f8e3dc 0%, #f4d8d3 28%, #d7a7a9 62%, #8e4d58 100%);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.55);
+      isolation:isolate;
+    }
+
+    .art-frame::before{
+      content:"";
+      position:absolute;
+      inset:6%;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,.35);
+      z-index:1;
+    }
+
+    .face-shape{
+      position:absolute;
+      left:50%;
+      top:54%;
+      transform:translate(-50%,-50%);
+      width:48%;
+      height:58%;
+      border-radius:45% 45% 48% 48% / 38% 38% 55% 55%;
+      background:linear-gradient(180deg, #f6d6cb, #edc0b2 55%, #dca38f 100%);
+      box-shadow:
+        inset 0 -14px 24px rgba(160,82,65,.18),
+        inset 0 10px 18px rgba(255,255,255,.28);
+      z-index:2;
+    }
+
+    .hair{
+      position:absolute;
+      left:50%;
+      top:40%;
+      transform:translateX(-50%);
+      width:62%;
+      height:52%;
+      border-radius:48% 48% 40% 40% / 55% 55% 35% 35%;
+      background:linear-gradient(180deg, #412823, #231815);
+      z-index:1;
+      box-shadow:0 20px 40px rgba(35,24,21,.25);
+    }
+
+    .neck{
+      position:absolute;
+      left:50%;
+      top:74%;
+      transform:translateX(-50%);
+      width:16%;
+      height:16%;
+      background:linear-gradient(180deg, #ecc0af, #d79c88);
+      border-radius:0 0 22px 22px;
+      z-index:1;
+    }
+
+    .shoulders{
+      position:absolute;
+      left:50%;
+      bottom:2%;
+      transform:translateX(-50%);
+      width:72%;
+      height:26%;
+      border-radius:50% 50% 18% 18%;
+      background:linear-gradient(180deg, #f2d9d0, #b76e79 90%);
+      z-index:0;
+      filter:drop-shadow(0 18px 26px rgba(35,24,21,.18));
+    }
+
+    .lips,.eyes,.blush{
+      position:absolute;
+      z-index:3;
+    }
+
+    .eyes{
+      left:50%;
+      top:49%;
+      transform:translateX(-50%);
+      width:27%;
+      height:4%;
+    }
+    .eyes::before,.eyes::after{
+      content:"";
+      position:absolute;
+      top:0;
+      width:34%;
+      height:100%;
+      border-top:2.5px solid #4a2f2a;
+      border-radius:50%;
+    }
+    .eyes::before{left:0}
+    .eyes::after{right:0}
+
+    .lips{
+      left:50%;
+      top:59%;
+      transform:translateX(-50%);
+      width:16%;
+      height:6%;
+    }
+    .lips::before,.lips::after{
+      content:"";
+      position:absolute;
+      inset:auto 0 0 0;
+      margin:auto;
+      background:#a34758;
+      border-radius:0 0 40px 40px;
+    }
+    .lips::before{
+      width:100%;
+      height:65%;
+      bottom:0;
+    }
+    .lips::after{
+      width:88%;
+      height:35%;
+      bottom:45%;
+      border-radius:40px 40px 14px 14px;
+      background:#bc5e70;
+    }
+
+    .blush{
+      left:50%;
+      top:56%;
+      transform:translateX(-50%);
+      width:40%;
+      height:10%;
+    }
+    .blush::before,.blush::after{
+      content:"";
+      position:absolute;
+      width:22%;
+      height:100%;
+      background:radial-gradient(circle, rgba(214,118,133,.28), transparent 70%);
+      border-radius:50%;
+    }
+    .blush::before{left:0}
+    .blush::after{right:0}
+
+    .floating-note{
+      position:absolute;
+      padding:1rem 1.1rem;
+      border-radius:20px;
+      background:rgba(255,255,255,.52);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.55);
+      box-shadow:var(--shadow);
+      max-width:220px;
+      z-index:4;
+    }
+    .note-one{left:-2%; top:12%}
+    .note-two{right:-3%; bottom:12%}
+
+    .floating-note strong{
+      display:block;
+      color:var(--rose-deep);
+      margin-bottom:.3rem;
+    }
+    .floating-note span{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.6;
+    }
+
+    section{
+      padding:4.8rem 0;
+    }
+
+    .section-head{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:1.4rem;
+      align-items:end;
+      margin-bottom:2rem;
+    }
+
+    .section-head h2{
+      font-size:clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .section-head p{
+      color:var(--muted);
+      line-height:1.8;
+      max-width:60ch;
+      margin:0;
+    }
+
+    .services-layout{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:1.4rem;
+      align-items:stretch;
+    }
+
+    .services-main,
+    .services-side,
+    .about-panel,
+    .booking-panel,
+    .social-panel,
+    .gallery-panel{
+      border-radius:var(--radius);
+      background:var(--panel);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.58);
+      box-shadow:var(--shadow);
+    }
+
+    .services-main{
+      padding:2rem;
+      display:grid;
+      gap:1.3rem;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,.48)),
+        radial-gradient(circle at 80% 10%, rgba(200,155,93,.18), transparent 20%);
+    }
+
+    .service-line{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:1rem;
+      align-items:start;
+      padding:1rem 0;
+      border-bottom:1px solid rgba(35,24,21,.08);
+    }
+    .service-line:last-child{border-bottom:none}
+
+    .service-index{
+      font-family:"Cormorant Garamond", serif;
+      font-size:2rem;
+      color:var(--gold);
+      line-height:1;
+      min-width:36px;
+    }
+
+    .service-copy h3{
+      font-size:2rem;
+      margin-bottom:.35rem;
+    }
+    .service-copy p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+    }
+    .service-badge{
+      white-space:nowrap;
+      color:var(--rose-deep);
+      font-weight:800;
+      font-size:.92rem;
+      padding:.55rem .8rem;
+      border-radius:999px;
+      background:rgba(183,110,121,.12);
+      align-self:center;
+    }
+
+    .services-side{
+      overflow:hidden;
+      display:grid;
+      grid-template-rows:1fr auto;
+      min-height:100%;
+    }
+
+    .side-visual{
+      min-height:320px;
+      position:relative;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),
+        linear-gradient(135deg, #f4ddd2, #d39ba5 58%, #8e4d58);
+    }
+
+    .hanger{
+      position:absolute;
+      inset:0;
+    }
+    .hanger::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:16%;
+      transform:translateX(-50%);
+      width:34%;
+      height:36%;
+      border:4px solid rgba(255,255,255,.84);
+      border-bottom:none;
+      border-radius:90px 90px 0 0;
+    }
+    .hanger::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:42%;
+      transform:translateX(-50%);
+      width:58%;
+      height:2px;
+      background:rgba(255,255,255,.9);
+      box-shadow:0 0 0 1px rgba(255,255,255,.25);
+    }
+
+    .dress{
+      position:absolute;
+      left:50%;
+      top:44%;
+      transform:translateX(-50%);
+      width:44%;
+      height:38%;
+      background:linear-gradient(180deg, #fdf6f2, #f2d1d1 45%, #b76e79 100%);
+      clip-path:polygon(34% 0, 66% 0, 80% 20%, 100% 100%, 0 100%, 20% 20%);
+      filter:drop-shadow(0 14px 20px rgba(35,24,21,.16));
+      border-radius:14px;
+    }
+
+    .side-copy{
+      padding:1.5rem;
+    }
+    .side-copy h3{
+      font-size:2rem;
+      margin-bottom:.5rem;
+    }
+    .side-copy p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:1.4rem;
+    }
+
+    .about-panel{
+      padding:2rem;
+    }
+
+    .about-panel h2{
+      font-size:clamp(2.6rem, 5vw, 4.2rem);
+      margin-bottom:1rem;
+    }
+    .about-panel p{
+      color:var(--muted);
+      line-height:1.85;
+      margin:.7rem 0 0;
+    }
+
+    .about-features{
+      display:grid;
+      gap:1rem;
+      margin-top:1.4rem;
+    }
+
+    .about-features div{
+      padding:1rem 0;
+      border-top:1px solid rgba(35,24,21,.08);
+    }
+
+    .about-features strong{
+      display:block;
+      margin-bottom:.3rem;
+      color:var(--rose-deep);
+      font-size:1.02rem;
+    }
+
+    .gallery-panel{
+      padding:1rem;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.42)),
+        radial-gradient(circle at 15% 20%, rgba(200,155,93,.18), transparent 22%);
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      grid-template-rows:220px 160px 220px;
+      gap:1rem;
+    }
+
+    .tile{
+      border-radius:22px;
+      overflow:hidden;
+      position:relative;
+      min-height:140px;
+      background:#e6d2ca;
+      border:1px solid rgba(255,255,255,.65);
+    }
+
+    .tile.large{grid-row:span 2}
+    .tile .label{
+      position:absolute;
+      left:1rem;
+      bottom:1rem;
+      padding:.55rem .8rem;
+      border-radius:999px;
+      background:rgba(255,255,255,.6);
+      backdrop-filter:blur(10px);
+      font-size:.88rem;
+      font-weight:700;
+      color:var(--text);
+    }
+
+    .makeup-art{
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255,255,255,.8), transparent 18%),
+        radial-gradient(circle at 70% 25%, rgba(183,110,121,.35), transparent 18%),
+        linear-gradient(135deg, #f6e1da, #d9a4a7 55%, #8e4d58);
+    }
+
+    .fabric-art{
+      background:
+        linear-gradient(115deg, #f4e8df 0 20%, #d2aab0 20% 40%, #f4d7c5 40% 60%, #b76e79 60% 80%, #8e4d58 80% 100%);
+      background-size:180% 180%;
+    }
+
+    .brush-art{
+      background:
+        linear-gradient(180deg, #fff7f2, #f2d3c9),
+        repeating-linear-gradient(90deg, transparent 0 18px, rgba(35,24,21,.04) 18px 19px);
+    }
+    .brush-art::before{
+      content:"";
+      position:absolute;
+      width:14px;
+      height:110px;
+      background:linear-gradient(180deg, #6d4c41, #2f221f);
+      left:24%;
+      top:18%;
+      border-radius:10px;
+      transform:rotate(25deg);
+      box-shadow:70px 26px 0 -1px #4b342d, 145px -4px 0 -1px #7a5a4e;
+    }
+    .brush-art::after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:36px;
+      background:#d8b08e;
+      left:20.5%;
+      top:14%;
+      border-radius:10px 10px 4px 4px;
+      transform:rotate(25deg);
+      box-shadow:70px 26px 0 -1px #d8b08e, 145px -4px 0 -1px #d8b08e;
+    }
+
+    .booking-grid{
+      display:grid;
+      grid-template-columns:1fr .85fr;
+      gap:1.4rem;
+      align-items:stretch;
+    }
+
+    .booking-panel{
+      padding:2rem;
+    }
+
+    .booking-panel h2{
+      font-size:clamp(2.5rem, 4vw, 4rem);
+      margin-bottom:.8rem;
+    }
+
+    .booking-panel p{
+      margin:0 0 1.4rem;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    form{
+      display:grid;
+      gap:1rem;
+    }
+
+    .field-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:1rem 1rem;
+      border-radius:18px;
+      border:1px solid rgba(35,24,21,.1);
+      background:rgba(255,255,255,.72);
+      font:inherit;
+      color:var(--text);
+      outline:none;
+      transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+
+    input:focus, select:focus, textarea:focus{
+      border-color:rgba(183,110,121,.55);
+      box-shadow:0 0 0 4px rgba(183,110,121,.12);
+      transform:translateY(-1px);
+    }
+
+    textarea{
+      min-height:140px;
+      resize:vertical;
+    }
+
+    .contact-side{
+      display:grid;
+      gap:1rem;
+    }
+
+    .info-block{
+      padding:1.4rem;
+      border-radius:24px;
+      background:rgba(255,255,255,.5);
+      border:1px solid rgba(255,255,255,.6);
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
+    }
+
+    .info-block h3{
+      font-size:2rem;
+      margin-bottom:.7rem;
+    }
+
+    .info-block p, .info-block li{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .hours{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .hours li{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      padding:.5rem 0;
+      border-bottom:1px solid rgba(35,24,21,.08);
+    }
+    .hours li:last-child{border-bottom:none}
+
+    .social-section{
+      padding-top:1rem;
+    }
+
+    .social-panel{
+      padding:2rem;
+      text-align:center;
+    }
+
+    .social-panel h2{
+      font-size:clamp(2.5rem, 5vw, 4rem);
+      margin-bottom:.8rem;
+    }
+
+    .social-panel p{
+      color:var(--muted);
+      line-height:1.8;
+      max-width:62ch;
+      margin:0 auto 1.6rem;
+    }
+
+    .social-icons{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:1rem;
+    }
+
+    .social-link{
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(35,24,21,.08);
+      color:var(--rose-deep);
+      box-shadow:0 10px 24px rgba(74,40,35,.08);
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .social-link:hover{
+      transform:translateY(-4px) scale(1.04);
+      background:linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color:#fff;
+      box-shadow:0 18px 30px rgba(183,110,121,.28);
+    }
+
+    footer{
+      padding:2rem 0 3rem;
+    }
+
+    .footer-wrap{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      border-top:1px solid var(--line);
+      padding-top:1.4rem;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .success-msg{
+      display:none;
+      margin-top:1rem;
+      color:#1f6a48;
+      font-weight:700;
+    }
+    .success-msg.show{display:block}
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .services-layout,
+      .about-grid,
+      .booking-grid,
+      .section-head{
+        grid-template-columns:1fr;
+      }
+
+      .hero-art{
+        min-height:520px;
+        order:-1;
+      }
+
+      .floating-note.note-one{left:3%; top:8%}
+      .floating-note.note-two{right:3%; bottom:8%}
+    }
+
+    @media (max-width: 760px){
+      .nav-links,
+      .nav-cta{
+        display:none;
+      }
+
+      .menu-btn{display:flex}
+
+      .mobile-menu{
+        display:grid;
+        gap:.6rem;
+        padding:0 0 1rem;
+      }
+
+      .mobile-menu a,
+      .mobile-menu button{
+        width:100%;
+      }
+
+      .mobile-menu.hidden{display:none}
+
+      h1{max-width:12ch}
+      .hero-meta,
+      .field-row,
+      .gallery-grid{
+        grid-template-columns:1fr;
+      }
+
+      .gallery-grid{
+        grid-template-rows:auto;
+      }
+
+      .tile.large{grid-row:span 1}
+      .footer-wrap{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav" aria-label="Menyu kuu">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3C13.8 6 17 7.7 20.5 8.1C18.2 10 16.8 12.4 16.3 15.2C15.9 17.5 14.3 19.4 12 21C9.7 19.4 8.1 17.5 7.7 15.2C7.2 12.4 5.8 10 3.5 8.1C7 7.7 10.2 6 12 3Z" fill="white"/>
+            </svg>
+          </span>
+          <span>Maison Mrembo</span>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+          <a href="#services">Huduma</a>
+          <a href="#about">Kuhusu</a>
+          <a href="#booking">Booking</a>
+          <a href="#social">Mitandao</a>
+        </div>
+
+        <div class="nav-cta">
+          <a class="btn btn-secondary" href="#social">Tufuate</a>
+          <a class="btn btn-primary" href="#booking">Weka Miadi</a>
+        </div>
+
+        <button class="menu-btn" id="menuToggle" aria-label="Fungua menyu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="#231815" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+
+      <div class="mobile-menu hidden" id="mobileMenu">
+        <a class="btn btn-secondary" href="#services">Huduma</a>
+        <a class="btn btn-secondary" href="#about">Kuhusu</a>
+        <a class="btn btn-secondary" href="#booking">Booking</a>
+        <a class="btn btn-secondary" href="#social">Mitandao</a>
+        <a class="btn btn-primary" href="#booking">Weka Miadi</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="stagger">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Saluni ya kisasa ya make up & fashion
+          </div>
+          <h1>Urembo wa kifahari unaoendana na mtindo wako.</h1>
+          <p>
+            Karibu <strong>Maison Mrembo</strong> — sehemu ambapo make up ya kitaalamu,
+            mitindo ya kisasa ya nguo, na huduma ya karibu vinakutana kukupa mwonekano
+            wa kujiamini kwa harusi, sherehe, ofisini au matumizi ya kila siku.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            <a href="#services" class="btn btn-secondary">Angalia Huduma</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>Make Up</strong>
+              <span>Bridal, party, natural & glam look</span>
+            </div>
+            <div class="meta-item">
+              <strong>Fashion</strong>
+              <span>Mitindo mbalimbali ya nguo za aina zote</span>
+            </div>
+            <div class="meta-item">
+              <strong>Style</strong>
+              <span>Huduma ya kisasa yenye mguso wa kifahari</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="art-frame" aria-hidden="true">
+            <div class="hair"></div>
+            <div class="face-shape"></div>
+            <div class="neck"></div>
+            <div class="shoulders"></div>
+            <div class="eyes"></div>
+            <div class="blush"></div>
+            <div class="lips"></div>
+          </div>
+
+          <div class="floating-note note-one reveal">
+            <strong>Glow ya kitaalamu</strong>
+            <span>Muonekano safi, wa kudumu na unaolingana na tukio lako.</span>
+          </div>
+
+          <div class="floating-note note-two reveal">
+            <strong>Mitindo ya nguo</strong>
+            <span>Chagua style ya kipekee inayokutambulisha kwa uzuri na confidence.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Huduma zetu kuu</h2>
+          <p>
+            Tumeandaa huduma zinazolenga urembo, mvuto na utambulisho wa mtindo wako.
+            Hii si saluni ya kawaida — ni nafasi ya kukusaidia kuonekana bora kwa namna
+            inayokufaa wewe binafsi.
+          </p>
+        </div>
+
+        <div class="services-layout">
+          <div class="services-main reveal">
+            <div class="service-line">
+              <div class="service-index">01</div>
+              <div class="service-copy">
+                <h3>Bridal Make Up</h3>
+                <p>Huduma ya maharusi yenye mwonekano wa kifahari, wa kupendeza kwenye kamera na wa kudumu siku nzima.</p>
+              </div>
+              <div class="service-badge">Popular</div>
+            </div>
+
+            <div class="service-line">
+              <div class="service-index">02</div>
+              <div class="service-copy">
+                <h3>Party & Event Glam</h3>
+                <p>Kwa birthday, graduation, dinner, photoshoot na matukio yote maalum yanayohitaji muonekano wa kuvutia.</p>
+              </div>
+              <div class="service-badge">Event</div>
+            </div>
+
+            <div class="service-line">
+              <div class="service-index">03</div>
+              <div class="service-copy">
+                <h3>Natural Everyday Look</h3>
+                <p>Make up nyepesi, safi na ya kisasa kwa matumizi ya kawaida, kazini au kwa wale wanaopenda beauty ya asili.</p>
+              </div>
+              <div class="service-badge">Soft</div>
+            </div>
+
+            <div class="service-line">
+              <div class="service-index">04</div>
+              <div class="service-copy">
+                <h3>Fashion Styling</h3>
+                <p>Ushauri wa mitindo ya nguo za aina zote, mchanganyiko wa rangi, accessories na mwonekano wa kisasa.</p>
+              </div>
+              <div class="service-badge">Style</div>
+            </div>
+          </div>
+
+          <aside class="services-side reveal">
+            <div class="side-visual" aria-hidden="true">
+              <div class="hanger"></div>
+              <div class="dress"></div>
+            </div>
+            <div class="side-copy">
+              <h3>Beauty meets fashion</h3>
+              <p>
+                Tunachanganya make up na styling ya nguo ili kukupa mwonekano kamili.
+                Hivyo mteja hapati huduma tu, bali hupata taswira nzima ya uzuri na mtindo.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-panel reveal">
+          <h2>Kwa nini wateja watuchague?</h2>
+          <p>
+            Maison Mrembo imeanzishwa kwa lengo la kutoa huduma ya kisasa, yenye ubora
+            na hisia ya kifahari. Tunajali maelezo madogo — kuanzia uchaguzi wa look,
+            mtindo wa nguo, hadi namna unavyojisikia baada ya huduma.
+          </p>
+
+          <div class="about-features">
+            <div>
+              <strong>Huduma ya karibu</strong>
+              <span>Kila mteja hupata ushauri unaoendana na ngozi, tukio na personality yake.</span>
+            </div>
+            <div>
+              <strong>Mitindo ya kisasa</strong>
+              <span>Tunafuata trend mpya huku tukiheshimu uzuri wa asili wa mteja.</span>
+            </div>
+            <div>
+              <strong>Muonekano wa kipekee</strong>
+              <span>Hatufanyi look za kufanana kwa kila mtu — tunatengeneza style yako mwenyewe.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-panel reveal">
+          <div class="gallery-grid">
+            <div class="tile makeup-art large">
+              <span class="label">Luxury Make Up</span>
+            </div>
+            <div class="tile fabric-art">
+              <span class="label">Fashion Styling</span>
+            </div>
+            <div class="tile brush-art">
+              <span class="label">Beauty Tools</span>
+            </div>
+            <div class="tile fabric-art large" style="background:
+              radial-gradient(circle at 20% 20%, rgba(255,255,255,.6), transparent 18%),
+              linear-gradient(135deg, #f7ebe1 0%, #ecc9c0 35%, #c98e95 70%, #8e4d58 100%);">
+              <span class="label">Elegant Looks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container booking-grid">
+        <div class="booking-panel reveal">
+          <h2>Weka miadi yako</h2>
+          <p>
+            Jaza fomu hapa chini kwa ajili ya booking. Ukiihost GitHub unaweza kutumia
+            fomu hii kwa kuunganisha huduma kama Formspree au Netlify Forms baadaye.
+          </p>
+
+          <form id="bookingForm">
+            <div class="field-row">
+              <input type="text" name="name" placeholder="Jina lako" required />
+              <input type="tel" name="phone" placeholder="Namba ya simu" required />
+            </div>
+
+            <div class="field-row">
+              <select name="service" required>
+                <option value="">Chagua huduma</option>
+                <option>Bridal Make Up</option>
+                <option>Party / Event Glam</option>
+                <option>Natural Everyday Look</option>
+                <option>Fashion Styling</option>
+              </select>
+              <input type="date" name="date" required />
+            </div>
+
+            <textarea name="message" placeholder="Andika maelezo ya ziada kuhusu huduma unayotaka..."></textarea>
+
+            <button type="submit" class="btn btn-primary">Tuma Booking</button>
+            <div class="success-msg" id="successMsg">Asante! Ombi lako la booking limepokelewa.</div>
+          </form>
+        </div>
+
+        <div class="contact-side reveal">
+          <div class="info-block">
+            <h3>Wasiliana nasi</h3>
+            <p>
+              Simu: +255 7XX XXX XXX<br>
+              Email: info@maisonmrembo.com<br>
+              Mahali: Dar es Salaam, Tanzania
+            </p>
+          </div>
+
+          <div class="info-block">
+            <h3>Saa za kazi</h3>
+            <ul class="hours">
+              <li><span>Jumatatu - Ijumaa</span><strong>9:00 - 19:00</strong></li>
+              <li><span>Jumamosi</span><strong>10:00 - 18:00</strong></li>
+              <li><span>Jumapili</span><strong>Kwa miadi maalum</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="social" class="social-section">
+      <div class="container">
+        <div class="social-panel reveal">
+          <h2>Tufuate kwenye mitandao</h2>
+          <p>
+            Hapa chini nimeweka icon za social media zote muhimu. Badilisha tu link
+            zako halisi kwenye sehemu ya <code>href</code> kabla ya kuihost GitHub.
+          </p>
+
+          <div class="social-icons">
+            <a class="social-link" href="#" aria-label="Facebook">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 22V12.9H16.6L17.1 9.4H13.5V7.2C13.5 6.19 13.8 5.5 15.25 5.5H17.2V2.37C16.86 2.32 15.68 2.22 14.31 2.22C11.46 2.22 9.5 3.96 9.5 7.15V9.4H6.4V12.9H9.5V22H13.5Z"/>
+              </svg>
+            </a>
+
+            <a class="social-link" href="#" aria-label="Instagram">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+              </svg>
+            </a>
+
+            <a class="social-link" href="#" aria-label="TikTok">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14.5 3C14.73 4.87 15.82 6.52 17.5 7.34C18.34 7.76 19.28 8 20.25 8V11.1C18.71 11.08 17.22 10.64 15.94 9.84V15.09C15.94 18.61 13.08 21.47 9.56 21.47C6.04 21.47 3.18 18.61 3.18 15.09C3.18 11.57 6.04 8.71 9.56 8.71C9.92 8.71 10.27 8.74 10.61 8.8V11.98C10.28 11.88 9.92 11.82 9.56 11.82C7.76 11.82 6.29 13.29 6.29 15.09C6.29 16.89 7.76 18.36 9.56 18.36C11.36 18.36 12.83 16.89 12.83 15.09V3H14.5Z"/>
+              </svg>
+            </a>
+
+            <a class="social-link" href="#" aria-label="WhatsApp">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.84 11.84 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.34-1.66a11.9 11.9 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.78h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.76.99 1-3.67-.24-.38a9.82 9.82 0 0 1-1.52-5.24c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.11 1.02 6.97 2.89a9.79 9.79 0 0 1 2.89 6.96c0 5.44-4.42 9.86-9.85 9.86Zm5.4-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.28-.47-2.43-1.49-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.57-.48-.49-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.62.71.23 1.35.2 1.86.12.57-.08 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+              </svg>
+            </a>
+
+            <a class="social-link" href="#" aria-label="X / Twitter">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.9 2H22L15.23 9.74L23.2 22H16.96L12.07 14.57L5.57 22H2.45L9.69 13.72L2.05 2H8.45L12.87 8.89L18.9 2ZM17.8 20.02H19.52L7.51 3.88H5.67L17.8 20.02Z"/>
+              </svg>
+            </a>
+
+            <a class="social-link" href="#" aria-label="YouTube">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2A2.98 2.98 0 0 0 21.4 4.1C19.5 3.6 12 3.6 12 3.6S4.5 3.6 2.6 4.1A2.98 2.98 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a2.98 2.98 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a2.98 2.98 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.9 12 9.6 15.6Z"/>
+              </svg>
+            </a>
+
+            <a class="social-link" href="#" aria-label="Pinterest">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.52 2 3 5.96 3 10.42c0 2.84 1.07 5.37 3.37 6.31.38.16.72.01.83-.42.08-.3.26-1.05.34-1.36.11-.42.07-.56-.23-.91-.65-.76-1.06-1.74-1.06-3.13 0-4.03 3.01-7.64 7.84-7.64 4.27 0 6.62 2.61 6.62 6.1 0 4.58-2.03 8.45-5.05 8.45-1.67 0-2.92-1.38-2.52-3.08.48-2.03 1.42-4.23 1.42-5.7 0-1.32-.71-2.42-2.18-2.42-1.73 0-3.12 1.79-3.12 4.18 0 1.52.51 2.55.51 2.55l-2.07 8.77c-.61 2.59-.09 5.76-.05 6.08.02.19.27.24.37.09.14-.19 1.94-2.4 2.55-4.61.17-.63.98-3.83.98-3.83.48.91 1.88 1.72 3.37 1.72 4.44 0 7.45-4.05 7.45-9.46C21 5.82 17.28 2 12.04 2Z"/>
+              </svg>
+            </a>
+
+            <a class="social-link" href="#" aria-label="LinkedIn">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5A2.49 2.49 0 1 0 5 8.48 2.49 2.49 0 0 0 4.98 3.5ZM3 9.5h4v12H3v-12Zm7 0h3.83v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.09v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.88 0-2.17 1.46-2.17 2.97v5.69h-4v-12Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>© 2026 Maison Mrembo. Haki zote zimehifadhiwa.</div>
+      <div>Imetengenezwa kwa ajili ya saluni yako ya make up & fashion.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, {threshold: 0.16});
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const bookingForm = document.getElementById('bookingForm');
+    const successMsg = document.getElementById('successMsg');
+
+    bookingForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      successMsg.classList.add('show');
+      bookingForm.reset();
+      setTimeout(() => {
+        successMsg.classList.remove('show');
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
